@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090609">
+<title>ერთი წელი — დემე × ნინი</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg:#090609;
+    --panel:#150d12;
+    --pink:#e98aaa;
+    --light:#f5b4ca;
+    --white:#fff5f8;
+    --muted:#ad9aa3;
+    --line:rgba(233,138,170,.23);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{font-family:'Noto Sans Georgian',sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden}
+button,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+#progressTrack{position:fixed;top:0;left:0;width:100%;height:3px;background:#ffffff12;z-index:300}
+#progressBar{height:100%;width:0;background:var(--pink)}
+.topbar{position:fixed;z-index:200;top:3px;left:0;width:100%;padding:13px 22px;display:flex;justify-content:space-between;align-items:center;background:#090609ed;border-bottom:1px solid #ffffff0c;backdrop-filter:blur(12px)}
+.brand{color:var(--light);font-size:12px;font-weight:600;letter-spacing:2px}
+.top-right{display:flex;align-items:center;gap:14px}
+.progress-label{font-size:10px;color:var(--muted)}
+.music-btn{color:var(--light);background:transparent;border:1px solid var(--line);border-radius:30px;padding:8px 14px;font-size:11px}
+.glass-btn{border:1px solid #f5b4ca70;background:#e98aaa17;color:var(--white);padding:14px 25px;border-radius:40px;font-size:13px;transition:.2s}
+.glass-btn:hover{background:#e98aaa33;border-color:var(--pink)}
+.glass-btn:disabled{opacity:.5;cursor:wait}
+.eyebrow{color:var(--pink);font-size:10px;letter-spacing:3px;margin-bottom:17px}
+.heading{color:var(--light);font-size:clamp(24px,5vw,42px);font-weight:500;line-height:1.55}
+.subheading{color:var(--muted);font-size:13px;line-height:2;margin-top:13px}
+.center{text-align:center}
+#intro{position:fixed;inset:0;z-index:400;background:#000;display:flex;justify-content:center;align-items:center;flex-direction:column;text-align:center;padding:25px}
+#introText{max-width:900px;color:white;font-size:clamp(30px,7vw,65px);line-height:1.6;font-weight:500;animation:fadeIn .9s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+#enterButton{margin-top:30px}
+.video-screen{min-height:100svh;padding:105px 20px 55px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 50% 10%,#6e254326,transparent 60%),var(--bg)}
+.video-heading{max-width:850px;margin-bottom:28px;color:var(--light);font-size:clamp(22px,4.5vw,38px);font-weight:500;line-height:1.55}
+.video-frame{width:min(100%,900px);height:min(72svh,760px);min-height:280px;background:#000;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.video-frame video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.video-note{margin-top:17px;color:var(--muted);font-size:11px}
+#letterStage{min-height:100svh;padding:100px 20px 60px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at center,#7527462e,transparent 65%)}
+.envelope{width:min(310px,85vw);height:195px;position:relative;margin:35px auto 20px;cursor:pointer;perspective:900px}
+.env-back{position:absolute;inset:0;border-radius:8px;background:#742642}
+.env-front{position:absolute;inset:0;z-index:2;border-radius:8px;background:#a74467;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.env-flap{position:absolute;inset:0;z-index:3;background:#c35b80;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .7s}
+.env-seal{position:absolute;z-index:4;left:50%;top:53%;transform:translate(-50%,-50%);width:43px;height:43px;border-radius:50%;background:#e9c17d;color:#572039;display:grid;place-items:center;font-size:20px}
+.envelope.open .env-flap{transform:rotateX(180deg)}
+#letter{width:min(760px,100%);margin:25px auto;padding:clamp(23px,5vw,45px);background:var(--panel);border:1px solid var(--line);border-radius:14px;text-align:left;color:#f5e8ed;font-size:14px;line-height:2.15;white-space:pre-line}
+.letter-title{font-size:21px;color:var(--light);margin-bottom:17px}
+#timeline{padding:110px 20px;background:#0d080c}
+.section-inner{width:min(850px,100%);margin:auto}
+.timeline-list{margin:55px auto 0;max-width:650px;position:relative}
+.timeline-list:before{content:"";position:absolute;left:10px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--pink),#e98aaa14)}
+.timeline-item{position:relative;padding:0 0 40px 42px}
+.timeline-dot{position:absolute;left:4px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--pink)}
+.timeline-item h3{color:var(--light);font-size:16px;font-weight:500;margin-bottom:9px}
+.timeline-item p{color:var(--muted);font-size:13px;line-height:2}
+.reveal-section{filter:blur(12px);opacity:.32;transition:filter .65s,opacity .65s}
+.reveal-section.revealed{filter:blur(0);opacity:1}
+#photos{padding:110px 20px;text-align:center;background:radial-gradient(ellipse at center,#73224424,transparent 65%)}
+.photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:38px auto;width:min(850px,100%)}
+.photo-card{aspect-ratio:3/4;perspective:1000px;cursor:pointer}
+.photo-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .8s}
+.photo-card.flipped .photo-inner{transform:rotateY(180deg)}
+.photo-front,.photo-back{position:absolute;inset:0;overflow:hidden;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.photo-front{display:flex;justify-content:center;align-items:center;padding:10px;background:linear-gradient(145deg,#321321,#853552);border:1px solid var(--line);color:#ffe1eb;font-size:12px}
+.photo-back{transform:rotateY(180deg);background:#000;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.photo-back img{width:100%;height:100%;object-fit:contain}
+.form-section{min-height:75svh;padding:100px 20px;display:flex;justify-content:center;align-items:center;text-align:center}
+.form-card{width:min(620px,100%);padding:clamp(22px,5vw,40px);background:var(--panel);border:1px solid var(--line);border-radius:15px}
+.form-card textarea{width:100%;min-height:155px;resize:vertical;margin:24px 0 18px;padding:17px;border:1px solid var(--line);background:#090609;border-radius:10px;color:#fff;outline:none;font-size:13px;line-height:1.9}
+.form-card textarea:focus{border-color:var(--pink)}
+.form-card textarea::placeholder{color:#887680}
+#secretSection{padding:85px 20px;text-align:center;background:#0e080c}
+#secretLetter{width:min(650px,100%);margin:28px auto 0;padding:30px;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:#f4e5eb;font-size:14px;line-height:2.1;text-align:left}
+#signatureSection{min-height:100svh;padding:110px 20px 75px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at center,#70244329,transparent 70%)}
+.signature-card{width:min(650px,100%);padding:25px;border:1px solid var(--line);background:var(--panel);border-radius:15px;margin-top:35px}
+#signatureCanvas{display:block;width:100%;height:200px;margin:18px 0;background:#fff8fa;border:1px solid #e6cbd5;border-radius:8px;touch-action:none;cursor:crosshair;pointer-events:auto}
+.signature-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.status{font-size:12px;color:var(--light);margin-top:16px;line-height:1.8;overflow-wrap:anywhere}
+#finalMessage{margin-top:35px;padding:25px 15px;animation:fadeIn .8s ease}
+#finalMessage h2{font-size:clamp(25px,5vw,40px);color:var(--light);font-weight:500}
+#finalMessage p{color:var(--muted);margin-top:15px;line-height:2;font-size:13px}
+footer{padding:30px 15px;text-align:center;color:#826e78;font-size:10px;letter-spacing:2px}
+@media(max-width:600px){
+.topbar{padding:12px 13px}.brand{font-size:10px;letter-spacing:1px}.progress-label{display:none}
+.video-screen{padding:90px 12px 45px;min-height:92svh}
+.video-frame{width:100%;height:68svh;min-height:250px;border-radius:9px}
+.video-heading{font-size:23px;margin-bottom:20px}
+.photo-grid{gap:7px}.photo-front{font-size:10px}
+#letter{font-size:13px;padding:21px}
+.signature-card{padding:15px}#signatureCanvas{height:190px}
+.glass-btn{padding:13px 19px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+
+<body>
+
+<div id="progressTrack"><div id="progressBar"></div></div>
+
+<header class="topbar hidden" id="topbar">
+    <div class="brand">DEME × NINI</div>
+    <div class="top-right">
+        <span class="progress-label" id="progressLabel">0% დასრულებულია</span>
+        <button class="music-btn" id="musicButton" onclick="toggleMusic()">♫ მუსიკა</button>
+    </div>
+</header>
+
+<audio id="music" src="music.mp3" loop preload="auto"></audio>
+
+<div id="intro">
+    <div id="introText">ნინი</div>
+    <button id="enterButton" class="glass-btn hidden" onclick="enterSite()">შესვლა</button>
+</div>
+
+<section id="firstVideo" class="video-screen hidden">
+    <div class="eyebrow">DEME × NINI</div>
+    <h1 class="video-heading">ჩვენი ისტორია...</h1>
+    <div class="video-frame">
+        <video id="video1" src="video1.mp4" muted playsinline preload="auto"></video>
+    </div>
+    <p class="video-note">ერთი წელი. უამრავი მოგონება.</p>
+</section>
+
+<section id="letterStage" class="hidden">
+    <div class="eyebrow">A LETTER FOR YOU</div>
+    <h1 class="heading">შენთვის ერთი პატარა წერილი</h1>
+    <div class="envelope" id="envelope" onclick="openLetter()">
+        <div class="env-back"></div>
+        <div class="env-flap"></div>
+        <div class="env-front"></div>
+        <div class="env-seal">♥</div>
+    </div>
+    <p class="subheading" id="envelopeHint">დააჭირე კონვერტს გასახსნელად</p>
+    <div id="letter" class="hidden">
+        <div class="letter-title">ნინი, ჩემო სიყვარულო !</div>
+        მინდა, რომ მოგილოცო ჩვენი 1 წელი.
+
+        მადლობა მინდა გითხრა ყოველი წამისთვის, რომელიც შენ მე მაჩუქე. ჩემს ცხოვრებაში ყველაზე განსაკუთრებული, საინტერესო, განსხვავებული, საყვარელი, კეთილი და ჭკვიანი გოგო ხარ.
+
+        არ ვიცი რა გაქვს ესეთი, ერთი შეხედვით ყველაზე უბრალო, უჩვეულო ადამიანი ხარ, მაგრამ ალბათ ზუსტად ეს კრიტერიუმები გხდის ისეთ ადამიანად, როგორიც ახლა ხარ, რადგან ამ დროში შენნაირი ადამიანები არ არსებობენ.
+
+        მინდა, რომ ეს 1 წელი 100-ად გვექცეს, რადგან მინდა, რომ სულ გაგიმწარო სიცოცხლე და გაგიშრო სისხლი.
+
+        მიყვარხარ და მეამაყები, ყველაზე საუკეთესო ქალბატონო დედამიწაზე !
+    </div>
+    <button id="continueButton" class="glass-btn hidden" style="margin-top:25px" onclick="continueToSite()">გავაგრძელოთ</button>
+</section>
+
+<main id="mainContent" class="hidden">
+
+<section id="timeline" class="reveal-section">
+<div class="section-inner">
+<div class="center">
+<div class="eyebrow">OUR STORY</div>
+<h2 class="heading">ჩვენი ერთი წელი</h2>
+<p class="subheading">ერთი წელი, რომელიც მხოლოდ დასაწყისია.</p>
+</div>
+<div class="timeline-list">
+<div class="timeline-item"><span class="timeline-dot"></span><h3>ყველაფერი აქედან დაიწყო</h3><p>ერთი გაცნობა, რომელმაც ჩვენი ისტორიის პირველი გვერდი დაწერა.</p></div>
+<div class="timeline-item"><span class="timeline-dot"></span><h3>პირველი მოგონებები</h3><p>პატარა მომენტები, რომლებიც დროთა განმავლობაში განსაკუთრებული გახდა.</p></div>
+<div class="timeline-item"><span class="timeline-dot"></span><h3>ერთი წელი ერთად</h3><p>365 დღე, უამრავი ემოცია და ისტორია, რომელსაც გაგრძელება ჯერ კიდევ წინ აქვს.</p></div>
+<div class="timeline-item"><span class="timeline-dot"></span><h3>და ეს მხოლოდ დასაწყისია...</h3><p>მინდა, რომ ჩვენი ისტორიის კიდევ ბევრი გვერდი ერთად დავწეროთ.</p></div>
+</div>
+</div>
+</section>
+
+<section class="video-screen reveal-section">
+<div class="eyebrow">MEMORY 01</div><h2 class="video-heading">უშენოდ ყოფნა საშინელებაა.</h2>
+<div class="video-frame"><video src="video2.mp4" muted playsinline preload="metadata"></video></div>
+</section>
+
+<section class="video-screen reveal-section">
+<div class="eyebrow">MEMORY 02</div><h2 class="video-heading">ლოყებს მოგაძრობ</h2>
+<div class="video-frame"><video src="video3.mp4" muted playsinline preload="metadata"></video></div>
+</section>
+
+<section class="video-screen reveal-section">
+<div class="eyebrow">MEMORY 03</div><h2 class="video-heading">მძინარე ყველაზე საყვარელი ხარ.</h2>
+<div class="video-frame"><video src="video4.mp4" muted playsinline preload="metadata"></video></div>
+</section>
+
+<section id="photos" class="reveal-section">
+<div class="eyebrow">THE MOST BEAUTIFUL</div>
+<h2 class="heading">მსოფლიოში ყველაზე ლამაზი ქალბატონია....</h2>
+<p class="subheading">პასუხი სამ პატარა საიდუმლოში იმალება.</p>
+<div class="photo-grid">
+<div class="photo-card" onclick="flipPhoto(this)"><div class="photo-inner"><div class="photo-front">საიდუმლო №1</div><div class="photo-back"><img src="photo1.png" alt="ნინის ფოტო 1"></div></div></div>
+<div class="photo-card" onclick="flipPhoto(this)"><div class="photo-inner"><div class="photo-front">საიდუმლო №2</div><div class="photo-back"><img src="photo2.png" alt="ნინის ფოტო 2"></div></div></div>
+<div class="photo-card" onclick="flipPhoto(this)"><div class="photo-inner"><div class="photo-front">საიდუმლო №3</div><div class="photo-back"><img src="photo3.png" alt="ნინის ფოტო 3"></div></div></div>
+</div>
+<button class="glass-btn" onclick="revealPhotos()">გამოავლინე მსოფლიოში ყველაზე ლამაზი ქალბატონი</button>
+</section>
+
+<section class="video-screen reveal-section">
+<div class="eyebrow">MEMORY 04</div><h2 class="video-heading">შენთან ერთად დრო ძალიან სწრაფად გადის</h2>
+<div class="video-frame"><video src="video5.mp4" muted playsinline preload="metadata"></video></div>
+</section>
+
+<section class="form-section reveal-section">
+<div class="form-card">
+<div class="eyebrow">YOUR MESSAGE</div>
+<h2 class="heading">ნინი, რამეს ხომ არ დამიტოვებდი?</h2>
+<p class="subheading">აქ შეგიძლია შენი სათქმელი დამიტოვო.</p>
+<form id="messageForm">
+<textarea name="message" placeholder="მოგისმენ..." required></textarea>
+<button class="glass-btn" type="submit" id="messageSubmit">წერილის გაგზავნა</button>
+<p class="status" id="messageStatus"></p>
+</form>
+</div>
+</section>
+
+<section class="video-screen reveal-section">
+<div class="eyebrow">MEMORY 05</div><h2 class="video-heading">ნინი მიყვარხარ !</h2>
+<div class="video-frame"><video src="video6.mp4" muted playsinline preload="metadata"></video></div>
+</section>
+
+<section id="secretSection" class="reveal-section">
+<div class="eyebrow">ONE MORE THING</div>
+<h2 class="heading">კიდევ ერთი რამ მაქვს შენთვის...</h2>
+<p class="subheading">ეს წერილი მხოლოდ შენთვისაა.</p>
+<button class="glass-btn" style="margin-top:25px" onclick="toggleSecret()">გახსენი საიდუმლო წერილი</button>
+<div id="secretLetter" class="hidden">
+ნინი, მინდა იცოდე, რომ შენ ჩემთვის ძალიან განსაკუთრებული ადამიანი ხარ.
+
+შეიძლება ყოველთვის ვერ ვამბობდე ყველაფერს ისე, როგორც მინდა, მაგრამ ერთი რამ ნამდვილად ვიცი — მიხარია, რომ ჩემს ცხოვრებაში ხარ.
+
+მინდა, რომ კიდევ უამრავი მოგონება შევქმნათ, ბევრი ვიცინოთ, ერთმანეთს მხარი დავუჭიროთ და ჩვენი ისტორია არასდროს დასრულდეს.
+
+მიყვარხარ, ნინი. ❤️
+
+შენი დემე.
+</div>
+</section>
+
+<section class="video-screen reveal-section">
+<div class="eyebrow">ALWAYS</div><h2 class="video-heading">მუდამ შენ მეყვარები.</h2>
+<div class="video-frame"><video src="video7.mp4" muted playsinline preload="metadata"></video></div>
+</section>
+
+<section id="signatureSection" class="reveal-section">
+<div class="eyebrow">ONE LAST QUESTION</div>
+<h2 class="heading">მზად ხარ ხელი მოაწერო იმას, რომ ჩემთან ყოველთვის იყო?</h2>
+<p class="subheading">დატოვე შენი ხელმოწერა ქვემოთ.</p>
+<div class="signature-card">
+<p style="font-size:12px;color:var(--light)">ნინის ხელმოწერა</p>
+<canvas id="signatureCanvas" aria-label="ხელმოწერის დასახატი დაფა"></canvas>
+<div class="signature-actions">
+<button class="glass-btn" type="button" onclick="clearSignature()">წაშლა</button>
+<button class="glass-btn" type="button" id="signButton" onclick="sendSignature()">ხელმოწერა და გაგზავნა</button>
+</div>
+<p class="status" id="signatureStatus"></p>
+</div>
+<div id="finalMessage" class="hidden">
+<h2>ეს მხოლოდ ერთი წლის დასაწყისია...</h2>
+<p>მიყვარხარ, ნინი!<br>დიდი სიყვარულით — დემე ♥</p>
+</div>
+</section>
+
+<footer>DEME × NINI · ONE YEAR</footer>
+</main>
+
+<script>
+const FORMSPREE = "https://formspree.io/f/xjywnkpn";
+const music = document.getElementById("music");
+const firstVideo = document.getElementById("video1");
+
+/* INTRO */
+const introWords = [
+    ["ნინი",1800],
+    ["1 წელიც გასულა",2100],
+    ["დიდი პატივისცემით ქალბატონო შეყვარებულო, გიწვევ ამ საიტზე",3500]
+];
+let introIndex = 0;
+
+function nextIntroWord(){
+    if(introIndex >= introWords.length){
+        document.getElementById("introText").classList.add("hidden");
+        document.getElementById("enterButton").classList.remove("hidden");
+        return;
+    }
+    const el = document.getElementById("introText");
+    el.textContent = introWords[introIndex][0];
+    el.style.opacity = "1";
+    el.style.animation = "none";
+    void el.offsetWidth;
+    el.style.animation = "fadeIn .9s ease both";
+
+    setTimeout(()=>{
+        el.style.opacity = "0";
+        setTimeout(()=>{
+            introIndex++;
+            nextIntroWord();
+        },450);
+    },introWords[introIndex][1]);
+}
+setTimeout(nextIntroWord,1400);
+
+/* ENTER */
+function enterSite(){
+    document.getElementById("intro").classList.add("hidden");
+    document.getElementById("topbar").classList.remove("hidden");
+    music.volume = .55;
+    music.play().catch(()=> {
+        document.getElementById("musicButton").textContent = "♫ ჩართე მუსიკა";
+    });
+    document.getElementById("firstVideo").classList.remove("hidden");
+    firstVideo.muted = true;
+    firstVideo.currentTime = 0;
+    firstVideo.play().catch(()=>{});
+}
+
+firstVideo.addEventListener("ended",()=>{
+    document.getElementById("firstVideo").classList.add("hidden");
+    document.getElementById("letterStage").classList.remove("hidden");
+    window.scrollTo(0,0);
+});
+
+/* LETTER */
+let letterOpened = false;
+function openLetter(){
+    if(letterOpened)return;
+    letterOpened = true;
+    document.getElementById("envelope").classList.add("open");
+    setTimeout(()=>{
+        document.getElementById("letter").classList.remove("hidden");
+        document.getElementById("envelopeHint").classList.add("hidden");
+        document.getElementById("continueButton").classList.remove("hidden");
+    },650);
+}
+
+function continueToSite(){
+    document.getElementById("letterStage").classList.add("hidden");
+    document.getElementById("mainContent").classList.remove("hidden");
+
+    document.querySelectorAll(".reveal-section").forEach(s=>revealObserver.observe(s));
+
+    requestAnimationFrame(()=>requestAnimationFrame(setupSignatureCanvas));
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* MUSIC */
+function toggleMusic(){
+    const button = document.getElementById("musicButton");
+    if(music.paused){
+        music.play().then(()=>button.textContent="♫ მუსიკა").catch(()=>{});
+    }else{
+        music.pause();
+        button.textContent="♫ ჩართე მუსიკა";
+    }
+}
+
+/* SCROLL PROGRESS */
+function updateProgress(){
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = max>0 ? Math.round(scrollY/max*100):0;
+    document.getElementById("progressBar").style.width=p+"%";
+    document.getElementById("progressLabel").textContent=p+"% დასრულებულია";
+}
+window.addEventListener("scroll",updateProgress);
+window.addEventListener("resize",updateProgress);
+
+/* REVEAL */
+const revealObserver = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting)entry.target.classList.add("revealed");
+    });
+},{threshold:.12,rootMargin:"0px 0px -5% 0px"});
+
+/* VIDEO AUTOPLAY WHEN VISIBLE */
+const videoObserver = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        const video=entry.target;
+        if(entry.isIntersecting){
+            video.muted=true;
+            video.play().catch(()=>{});
+        }else{
+            video.pause();
+        }
+    });
+},{threshold:.45});
+
+document.querySelectorAll("#mainContent video").forEach(video=>{
+    video.muted=true;
+    video.playsInline=true;
+    videoObserver.observe(video);
+});
+
+/* PHOTOS */
+function flipPhoto(card){card.classList.toggle("flipped")}
+function revealPhotos(){
+    document.querySelectorAll(".photo-card").forEach((card,i)=>{
+        setTimeout(()=>card.classList.add("flipped"),i*280);
+    });
+}
+
+/* SECRET */
+function toggleSecret(){
+    document.getElementById("secretLetter").classList.toggle("hidden");
+}
+
+/* COMMON FORMSPREE REQUEST */
+async function sendToFormspree(formData,statusElement,button){
+    const oldText=button.textContent;
+    button.disabled=true;
+    button.textContent="იგზავნება...";
+    statusElement.textContent="";
+
+    try{
+        const response=await fetch(FORMSPREE,{
+            method:"POST",
+            body:formData,
+            headers:{"Accept":"application/json"}
+        });
+
+        const result=await response.json().catch(()=>({}));
+
+        if(!response.ok){
+            const details=result.errors
+                ? result.errors.map(e=>e.message).join(", ")
+                : "სერვერის პასუხი: "+response.status;
+            throw new Error(details);
+        }
+        statusElement.textContent="წარმატებით გაიგზავნა ♥";
+        return true;
+    }catch(error){
+        console.error(error);
+        statusElement.textContent="შეცდომა: "+error.message;
+        return false;
+    }finally{
+        button.disabled=false;
+        button.textContent=oldText;
+    }
+}
+
+/* MESSAGE */
+document.getElementById("messageForm").addEventListener("submit",async event=>{
+    event.preventDefault();
+    const form=event.currentTarget;
+    const data=new FormData(form);
+    data.append("_subject","ნინის წერილი — ერთი წელი");
+    const ok=await sendToFormspree(
+        data,
+        document.getElementById("messageStatus"),
+        document.getElementById("messageSubmit")
+    );
+    if(ok)form.reset();
+});
+
+/* SIGNATURE CANVAS */
+const canvas=document.getElementById("signatureCanvas");
+const ctx=canvas.getContext("2d");
+let drawing=false;
+let hasSignature=false;
+let canvasReady=false;
+let lastPoint=null;
+
+function setupSignatureCanvas(){
+    const rect=canvas.getBoundingClientRect();
+    if(!rect.width||!rect.height)return;
+
+    let saved=null;
+    if(canvasReady&&hasSignature){
+        saved=canvas.toDataURL("image/png");
+    }
+
+    const ratio=window.devicePixelRatio||1;
+    canvas.width=Math.round(rect.width*ratio);
+    canvas.height=Math.round(rect.height*ratio);
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+    ctx.strokeStyle="#371323";
+    ctx.fillStyle="#371323";
+    ctx.lineWidth=3;
+    ctx.lineCap="round";
+    ctx.lineJoin="round";
+    canvasReady=true;
+
+    if(saved){
+        const img=new Image();
+        img.onload=()=>{
+            ctx.drawImage(img,0,0,rect.width,rect.height);
+        };
+        img.src=saved;
+    }
+}
+
+function getPoint(event){
+    const rect=canvas.getBoundingClientRect();
+    return {x:event.clientX-rect.left,y:event.clientY-rect.top};
+}
+
+canvas.addEventListener("pointerdown",event=>{
+    event.preventDefault();
+    if(!canvasReady)setupSignatureCanvas();
+    drawing=true;
+    hasSignature=true;
+
+    try{canvas.setPointerCapture(event.pointerId)}catch(e){}
+
+    const p=getPoint(event);
+    lastPoint=p;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,1.5,0,Math.PI*2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(p.x,p.y);
+});
+
+canvas.addEventListener("pointermove",event=>{
+    if(!drawing)return;
+    event.preventDefault();
+    const p=getPoint(event);
+    ctx.beginPath();
+    ctx.moveTo(lastPoint.x,lastPoint.y);
+    ctx.lineTo(p.x,p.y);
+    ctx.stroke();
+    lastPoint=p;
+});
+
+function stopDrawing(){
+    drawing=false;
+    lastPoint=null;
+    ctx.beginPath();
+}
+canvas.addEventListener("pointerup",stopDrawing);
+canvas.addEventListener("pointercancel",stopDrawing);
+canvas.addEventListener("lostpointercapture",stopDrawing);
+
+function clearSignature(){
+    if(!canvasReady)setupSignatureCanvas();
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    hasSignature=false;
+    document.getElementById("signatureStatus").textContent="";
+}
+
+/* PRESERVE SIGNATURE WHEN RESIZING */
+let resizeTimer;
+window.addEventListener("resize",()=>{
+    clearTimeout(resizeTimer);
+    resizeTimer=setTimeout(()=>{
+        if(!document.getElementById("mainContent").classList.contains("hidden")){
+            setupSignatureCanvas();
+        }
+    },200);
+});
+
+/* SIGNATURE: UPLOAD PNG TO IMGBB, THEN SEND ITS LINK TO FORMSPREE */
+const IMGBB_API_KEY = "56db0b7e23d3698a56802a5126383816";
+
+async function sendSignature(){
+    const status=document.getElementById("signatureStatus");
+    const button=document.getElementById("signButton");
+
+    if(!hasSignature){
+        status.textContent="ჯერ შენი ხელმოწერა დატოვე.";
+        return;
+    }
+
+    button.disabled=true;
+    const oldText=button.textContent;
+
+    try{
+        status.textContent="ხელმოწერის ფოტოდ მომზადება...";
+        button.textContent="იტვირთება...";
+
+        const exportCanvas=document.createElement("canvas");
+        exportCanvas.width=1200;
+        exportCanvas.height=400;
+        const exportCtx=exportCanvas.getContext("2d");
+        exportCtx.fillStyle="#fff8fa";
+        exportCtx.fillRect(0,0,exportCanvas.width,exportCanvas.height);
+        exportCtx.drawImage(canvas,0,0,exportCanvas.width,exportCanvas.height);
+
+        const pngBlob=await new Promise((resolve,reject)=>{
+            exportCanvas.toBlob(blob=>{
+                if(blob) resolve(blob);
+                else reject(new Error("ხელმოწერის PNG ფოტოს შექმნა ვერ მოხერხდა."));
+            },"image/png");
+        });
+
+        status.textContent="ფოტო იტვირთება ImgBB-ზე...";
+
+        const imageData=new FormData();
+        imageData.append("image",pngBlob,"nini-signature.png");
+
+        const uploadResponse=await fetch(
+            "https://api.imgbb.com/1/upload?key="+encodeURIComponent(IMGBB_API_KEY),
+            {
+                method:"POST",
+                body:imageData
+            }
+        );
+
+        const uploadResult=await uploadResponse.json().catch(()=>({}));
+        const imageUrl=uploadResult?.data?.display_url || uploadResult?.data?.url;
+
+        if(!uploadResponse.ok || !uploadResult.success || !imageUrl){
+            const reason=uploadResult?.error?.message || uploadResult?.status_txt || "ImgBB-ზე ფოტოს ატვირთვა ვერ მოხერხდა.";
+            throw new Error(reason);
+        }
+
+        status.textContent="ფოტო აიტვირთა. ახლა ბმული იგზავნება...";
+
+        const formData=new FormData();
+        formData.append("signature_url",imageUrl);
+        formData.append("message","ნინიმ დატოვა ხელმოწერა. ფოტოს ბმული: "+imageUrl);
+        formData.append("_subject","ნინის ხელმოწერა — დემე × ნინი");
+
+        const formResponse=await fetch(FORMSPREE,{
+            method:"POST",
+            headers:{"Accept":"application/json"},
+            body:formData
+        });
+
+        const formResult=await formResponse.json().catch(()=>({}));
+
+        if(!formResponse.ok){
+            const details=formResult.errors
+                ?formResult.errors.map(e=>e.message).join(", ")
+                :"Formspree პასუხი: "+formResponse.status;
+            throw new Error("ფოტო ImgBB-ზე აიტვირთა, მაგრამ Formspree-ზე გაგზავნა ვერ მოხერხდა. "+details+" ფოტოს ბმული: "+imageUrl);
+        }
+
+        status.textContent="ხელმოწერა წარმატებით გაიგზავნა ♥ ";
+        const link=document.createElement("a");
+        link.href=imageUrl;
+        link.target="_blank";
+        link.rel="noopener noreferrer";
+        link.textContent="ხელმოწერის ფოტოს ნახვა";
+        link.style.cssText="display:inline-block;margin-top:8px;color:#f5b4ca;text-decoration:underline";
+        status.appendChild(document.createElement("br"));
+        status.appendChild(link);
+
+        document.getElementById("finalMessage").classList.remove("hidden");
+        document.getElementById("finalMessage").scrollIntoView({behavior:"smooth",block:"center"});
+
+    }catch(error){
+        console.error("Signature upload error:",error);
+        status.textContent="გაგზავნა ვერ მოხერხდა: "+error.message;
+    }finally{
+        button.disabled=false;
+        button.textContent=oldText;
+    }
+}
+</script>
+</body>
+</html>
